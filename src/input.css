@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: "Barlow Semi Condensed", sans-serif;
+
+  --bg-top: hsl(214, 47%, 23%);
+  --bg-bottom: hsl(237, 48%, 15%);
+
+  --text-dark: hsl(229, 25%, 31%);
+  --score-text: hsl(229, 64%, 46%);
+  --header-outline: hsl(246, 11%, 37%);
+
+  --paper: hsl(230, 89%, 62%);
+  --paper-lip: hsl(229, 64%, 46%);
+  --scissors: hsl(39, 89%, 49%);
+  --scissors-lip: hsl(28, 76%, 44%);
+  --rock: hsl(349, 71%, 52%);
+  --rock-lip: hsl(347, 75%, 35%);
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --color-paper: var(--paper);
+  --color-paper-lip: var(--paper-lip);
+  --color-scissors: var(--scissors);
+  --color-scissors-lip: var(--scissors-lip);
+  --color-rock: var(--rock);
+  --color-rock-lip: var(--rock-lip);
+  --color-navy-dark: var(--text-dark);
+  --color-score: var(--score-text);
+  --color-outline: var(--header-outline);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-image: radial-gradient(circle at top, var(--bg-top), var(--bg-bottom));
+    min-height: 100dvh;
+  }
+}
+
+@layer components {
+  .choice-disc {
+    --ring: var(--paper);
+    --lip: var(--paper-lip);
+    background: var(--ring);
+    box-shadow: inset 0 6px rgba(0, 0, 0, 0.14), 0 6px var(--lip);
+  }
+
+  .choice-disc[data-choice="scissors"] {
+    --ring: var(--scissors);
+    --lip: var(--scissors-lip);
+  }
+
+  .choice-disc[data-choice="rock"] {
+    --ring: var(--rock);
+    --lip: var(--rock-lip);
+  }
+}
