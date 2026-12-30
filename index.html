@@ -12,10 +12,124 @@
   <title>Rock Paper Scissor Game</title>
 </head>
 
-<body>
+<body class="min-h-dvh text-white antialiased">
 
+  <div class="mx-auto flex min-h-dvh max-w-[1366px] flex-col justify-between px-6 py-7 sm:px-10 sm:py-10">
+    <!-- Header + Score Box -->
+    <header
+      class="mx-auto flex w-full max-w-[700px] items-center justify-between rounded-2xl border-[3px] border-outline px-4 py-3 sm:rounded-[20px] sm:px-6 sm:py-4">
+      <h1 class="text-[22px] font-bold leading-[0.84] tracking-tight sm:text-[36px]">
+        <span class="block">ROCK</span>
+        <span class="block">PAPER</span>
+        <span class="block">SCISSORS</span>
+      </h1>
 
+      <div
+        class="flex h-[74px] w-[84px] flex-col items-center justify-center rounded-lg bg-white sm:h-[114px] sm:w-[136px] sm:rounded-xl">
+        <span class="text-[11px] font-semibold tracking-[0.18em] text-score sm:text-[15px]">SCORE</span>
+        <span id="score-value" class="text-[40px] font-bold leading-none text-navy-dark tabular-nums sm:text-[64px]"
+          aria-live="polite">
+          0
+        </span>
+      </div>
+    </header>
 
+    <!-- Main Game Area -->
+    <main id="app-main" class="mx-auto my-auto flex w-full max-w-[920px] items-center justify-center py-10">
+      <!-- Step 1: Triangle Pick View -->
+      <section id="pick-view" aria-label="Choose your move"
+        class="relative h-[290px] w-[312px] sm:h-[430px] sm:w-[476px]">
+        <img src="./images/bg-triangle.svg" alt="" aria-hidden="true"
+          class="pointer-events-none absolute left-1/2 top-1/2 h-[185px] w-[215px] -translate-x-1/2 -translate-y-[44%] sm:h-[287px] sm:w-[330px]" />
+
+        <button type="button" data-choice="paper" aria-label="Pick Paper"
+          class="choice-btn choice-disc left-0 top-0 h-[130px] w-[130px] sm:h-[198px] sm:w-[198px]">
+          <span class="choice-inner">
+            <img src="./images/icon-paper.svg" alt="" class="h-[46px] w-[42px] sm:h-[70px] sm:w-[64px]" />
+          </span>
+        </button>
+
+        <button type="button" data-choice="scissors" aria-label="Pick Scissors"
+          class="choice-btn choice-disc right-0 top-0 h-[130px] w-[130px] sm:h-[198px] sm:w-[198px]">
+          <span class="choice-inner">
+            <img src="./images/icon-scissors.svg" alt="" class="h-[46px] w-[42px] sm:h-[70px] sm:w-[64px]" />
+          </span>
+        </button>
+
+        <button type="button" data-choice="rock" aria-label="Pick Rock"
+          class="choice-btn choice-disc bottom-0 left-1/2 -translate-x-1/2 h-[130px] w-[130px] sm:h-[198px] sm:w-[198px]">
+          <span class="choice-inner">
+            <img src="./images/icon-rock.svg" alt="" class="h-[44px] w-[44px] sm:h-[66px] sm:w-[66px]" />
+          </span>
+        </button>
+      </section>
+
+      <!-- Step 2 / 3 / 4: Reveal & Result View -->
+      <section id="battle-view" hidden aria-live="polite"
+        class="grid w-full grid-cols-2 items-center gap-x-6 gap-y-6 md:grid-cols-[1fr_auto_1fr] md:gap-x-8">
+        <!-- Player Pick -->
+        <div class="flex flex-col items-center gap-5 md:flex-col-reverse md:gap-12">
+          <p class="text-[15px] font-semibold tracking-[0.14em] uppercase md:text-[22px]">YOU PICKED</p>
+          <div id="player-slot"
+            class="relative flex h-[134px] w-[134px] items-center justify-center sm:h-[220px] sm:w-[220px] md:h-[292px] md:w-[292px]">
+          </div>
+        </div>
+
+        <!-- Result Banner (Step 4) -->
+        <div id="result-panel" hidden
+          class="col-span-2 flex flex-col items-center gap-4 text-center md:col-span-1 md:pt-10">
+          <p id="result-text" class="text-[52px] font-bold leading-none tracking-tight uppercase"></p>
+          <button type="button" id="play-again-btn"
+            class="w-[220px] cursor-pointer rounded-lg bg-white px-8 py-3.5 text-[15px] font-semibold tracking-[0.18em] text-navy-dark uppercase transition hover:text-red-600">
+            PLAY AGAIN
+          </button>
+        </div>
+
+        <!-- House Pick -->
+        <div class="flex flex-col items-center gap-5 md:flex-col-reverse md:gap-12">
+          <p class="text-[15px] font-semibold tracking-[0.14em] uppercase md:text-[22px]">THE HOUSE PICKED</p>
+          <div id="house-slot"
+            class="relative flex h-[134px] w-[134px] items-center justify-center sm:h-[220px] sm:w-[220px] md:h-[292px] md:w-[292px]">
+            <div
+              class="h-[110px] w-[110px] rounded-full bg-black/25 sm:h-[180px] sm:w-[180px] md:h-[226px] md:w-[226px]">
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Rules Trigger -->
+    <footer class="flex w-full justify-center md:justify-end">
+      <button type="button" id="open-rules-btn"
+        class="cursor-pointer rounded-lg border border-white/80 px-9 py-2.5 text-[15px] font-semibold tracking-[0.18em] uppercase transition hover:bg-white hover:text-navy-dark">
+        RULES
+      </button>
+    </footer>
+  </div>
+
+  <!-- Rules Modal -->
+  <dialog id="rules-dialog"
+    class="m-0 h-dvh w-screen max-w-none bg-white p-8 text-navy-dark backdrop:bg-black/55 md:m-auto md:h-auto md:w-[400px] md:rounded-xl md:p-8">
+    <div class="flex h-full flex-col items-center justify-between md:block">
+      <div class="flex w-full items-center justify-center md:justify-between">
+        <h2 class="text-[32px] font-bold leading-none uppercase">RULES</h2>
+        <button type="button" id="close-rules-desktop" aria-label="Close rules"
+          class="hidden cursor-pointer p-1 opacity-60 transition hover:opacity-100 md:inline-flex">
+          <img src="./images/icon-close.svg" alt="" class="h-5 w-5" />
+        </button>
+      </div>
+
+      <div class="my-auto flex w-full justify-center md:mt-10 md:mb-2">
+        <img src="./images/image-rules.svg" alt="Scissors beats Paper, Paper beats Rock, Rock beats Scissors"
+          class="w-full max-w-[305px]" />
+      </div>
+
+      <button type="button" id="close-rules-mobile" aria-label="Close rules"
+        class="cursor-pointer p-2 opacity-60 transition hover:opacity-100 md:hidden">
+        <img src="./images/icon-close.svg" alt="" class="h-6 w-6" />
+      </button>
+    </div>
+  </dialog>
   <script src="/src/script.js"></script>
 </body>
 
