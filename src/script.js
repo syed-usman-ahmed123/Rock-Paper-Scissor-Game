@@ -2,15 +2,15 @@ const CHOICES = ['rock', 'paper', 'scissors'];
 const INITIAL_SCORE = 12;
 
 const BEATS = {
-    rock:  'scissors',
-    paper: 'rock',
-    scissors: 'paper'
+  rock: 'scissors',
+  paper: 'rock',
+  scissors: 'paper'
 };
 
 const CHOICE_META = {
-    paper: {icon: '/assets/images/icon-paper.svg', label: 'Paper'},
-    scissors: {icon: '/assets/images/icon-scissors.svg', label: "Scissors"},
-    rock: {icon: '/assets/images/icon-rock.svg', label: "Rock"}
+  paper: { icon: '/assets/images/icon-paper.svg', label: 'Paper' },
+  scissors: { icon: '/assets/images/icon-scissors.svg', label: "Scissors" },
+  rock: { icon: '/assets/images/icon-rock.svg', label: "Rock" }
 };
 
 const dom = {
@@ -44,27 +44,27 @@ function loadScore() {
 }
 
 function saveScore(score) {
-    try{
-        localStorage.setItem(SCORE_KEY, String(score));
-    } catch {
+  try {
+    localStorage.setItem(SCORE_KEY, String(score));
+  } catch {
 
-    }
+  }
 }
 
-function getHouseChoice () {
-    const index = Math.floor(Math.random() * CHOICES.length);
-    return CHOICES[index];
+function getHouseChoice() {
+  const index = Math.floor(Math.random() * CHOICES.length);
+  return CHOICES[index];
 }
 
-function getOutcome (playerChoice, houseChoice) {
-    if (playerChoice === houseChoice) return 'draw';
-    return BEATS[playerChoice] === houseChoice ? 'win' : 'lose';
+function getOutcome(playerChoice, houseChoice) {
+  if (playerChoice === houseChoice) return 'draw';
+  return BEATS[playerChoice] === houseChoice ? 'win' : 'lose';
 }
 
 function calcScoreDelta(outcome) {
-    if (outcome === 'win') return 1;
-    if (outcome === 'lose') return -1;
-    return 0;
+  if (outcome === 'win') return 1;
+  if (outcome === 'lose') return -1;
+  return 0;
 }
 
 function createChoiceDisc(choice, sizeClass = 'h-full w-full') {
@@ -148,7 +148,6 @@ function startRound(playerChoice) {
   // Show result & update persisted score
   roundTimers.push(
     setTimeout(() => {
-    //   score += calcScoreDelta(outcome);
       score = Math.max(0, score + calcScoreDelta(outcome));
       saveScore(score);
       renderScore();
