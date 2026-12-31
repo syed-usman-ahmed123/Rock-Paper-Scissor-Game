@@ -1,4 +1,5 @@
 const CHOICES = ['rock', 'paper', 'scissors'];
+const INITIAL_SCORE = 12;
 
 const BEATS = {
     rock:  'scissors',
@@ -32,12 +33,14 @@ const dom = {
 const SCORE_KEY = 'fm_rps_score_v1';
 
 function loadScore() {
-    try {
-        const saved = Number(localStorage.getItem(SCORE_KEY));
-        return Number.isFinite(saved) ? saved : 0;
-    } catch {
-        return 0;
-    }
+  try {
+    const raw = localStorage.getItem(SCORE_KEY);
+    if (raw === null) return INITIAL_SCORE;
+    const saved = Number(raw);
+    return Number.isFinite(saved) ? Math.max(0, saved) : INITIAL_SCORE;
+  } catch {
+    return INITIAL_SCORE;
+  }
 }
 
 function saveScore(score) {
@@ -127,7 +130,7 @@ function startRound(playerChoice) {
   const houseChoice = getHouseChoice();
   const outcome = getOutcome(playerChoice, houseChoice);
 
-  // Step 2: Show battle view with pending house slot
+  // Show battle view with pending house slot
   dom.pickView.hidden = true;
   dom.battleView.hidden = false;
   dom.resultPanel.hidden = true;
@@ -135,17 +138,18 @@ function startRound(playerChoice) {
   dom.playerSlot.replaceChildren(createChoiceDisc(playerChoice));
   renderHousePlaceholder();
 
-  // Step 3: Reveal house choice
+  // Reveal house choice
   roundTimers.push(
     setTimeout(() => {
       dom.houseSlot.replaceChildren(createChoiceDisc(houseChoice));
     }, 650)
   );
 
-  // Step 4: Show result & update persisted score
+  // Show result & update persisted score
   roundTimers.push(
     setTimeout(() => {
-      score += calcScoreDelta(outcome);
+    //   score += calcScoreDelta(outcome);
+      score = Math.max(0, score + calcScoreDelta(outcome));
       saveScore(score);
       renderScore();
 

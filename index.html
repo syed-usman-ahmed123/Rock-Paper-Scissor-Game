@@ -14,20 +14,20 @@
 
 <body class="min-h-dvh text-white antialiased">
 
-  <div class="mx-auto flex min-h-dvh max-w-[1366px] flex-col justify-between px-6 py-7 sm:px-10 sm:py-10">
+  <div class="mx-auto flex min-h-dvh max-w-[1366px] flex-col justify-between px-6 py-7 sm:px-10 sm:py-5 ">
     <!-- Header + Score Box -->
     <header
-      class="mx-auto flex w-full max-w-[700px] items-center justify-between rounded-2xl border-[3px] border-outline px-4 py-3 sm:rounded-[20px] sm:px-6 sm:py-4">
-      <h1 class="text-[22px] font-bold leading-[0.84] tracking-tight sm:text-[36px]">
+      class="mx-auto flex w-full max-w-[600px] items-center justify-between rounded-2xl border-[3px] border-outline px-4 py-3 sm:rounded-xl sm:px-6 sm:py-3">
+      <h1 class="text-[18px] font-bold leading-[0.84] tracking-tight sm:text-[30px]">
         <span class="block">ROCK</span>
         <span class="block">PAPER</span>
         <span class="block">SCISSORS</span>
       </h1>
 
       <div
-        class="flex h-[74px] w-[84px] flex-col items-center justify-center rounded-lg bg-white sm:h-[114px] sm:w-[136px] sm:rounded-xl">
+        class="flex h-[74px] w-[84px] flex-col items-center justify-center rounded-lg bg-white sm:h-[84px] sm:w-[120px] sm:rounded-lg">
         <span class="text-[11px] font-semibold tracking-[0.18em] text-score sm:text-[15px]">SCORE</span>
-        <span id="score-value" class="text-[40px] font-bold leading-none text-navy-dark tabular-nums sm:text-[64px]"
+        <span id="score-value" class="text-[45px] font-bold leading-none text-navy-dark tabular-nums sm:text-[50px]"
           aria-live="polite">
           0
         </span>
@@ -35,31 +35,34 @@
     </header>
 
     <!-- Main Game Area -->
-    <main id="app-main" class="mx-auto my-auto flex w-full max-w-[920px] items-center justify-center py-10">
+    <main id="app-main" class="mx-auto my-auto flex w-full max-w-[920px] items-center justify-center py-9 pb-2 ">
       <!-- Step 1: Triangle Pick View -->
       <section id="pick-view" aria-label="Choose your move"
-        class="relative h-[290px] w-[312px] sm:h-[430px] sm:w-[476px]">
+        class="relative h-[240px] w-[265px] sm:h-[310px] sm:w-[355px] md:h-[340px] md:w-[390px]">
         <img src="/assets/images/bg-triangle.svg" alt="" aria-hidden="true"
-          class="pointer-events-none absolute left-1/2 top-1/2 h-[185px] w-[215px] -translate-x-1/2 -translate-y-[44%] sm:h-[287px] sm:w-[330px]" />
+          class="pointer-events-none absolute left-1/2 top-1/2 h-[150px] w-[178px] -translate-x-1/2 -translate-y-[44%] sm:h-[205px] sm:w-[240px] md:h-[225px] md:w-[265px]" />
 
         <button type="button" data-choice="paper" aria-label="Pick Paper"
-          class="choice-btn choice-disc left-0 top-0 h-[130px] w-[130px] sm:h-[198px] sm:w-[198px]">
+          class="choice-btn choice-disc left-0 top-0 h-[108px] w-[108px] sm:h-[146px] sm:w-[146px] md:h-[160px] md:w-[160px]">
           <span class="choice-inner">
-            <img src="/assets/images/icon-paper.svg" alt="" class="h-[46px] w-[42px] sm:h-[70px] sm:w-[64px]" />
+            <img src="/assets/images/icon-paper.svg" alt=""
+              class="h-[38px] w-[35px] sm:h-[52px] sm:w-[48px] md:h-[56px] md:w-[52px]" />
           </span>
         </button>
 
         <button type="button" data-choice="scissors" aria-label="Pick Scissors"
-          class="choice-btn choice-disc right-0 top-0 h-[130px] w-[130px] sm:h-[198px] sm:w-[198px]">
+          class="choice-btn choice-disc right-0 top-0 h-[108px] w-[108px] sm:h-[146px] sm:w-[146px] md:h-[160px] md:w-[160px]">
           <span class="choice-inner">
-            <img src="/assets/images/icon-scissors.svg" alt="" class="h-[46px] w-[42px] sm:h-[70px] sm:w-[64px]" />
+            <img src="/assets/images/icon-scissors.svg" alt=""
+              class="h-[38px] w-[35px] sm:h-[52px] sm:w-[48px] md:h-[56px] md:w-[52px]" />
           </span>
         </button>
 
         <button type="button" data-choice="rock" aria-label="Pick Rock"
-          class="choice-btn choice-disc bottom-0 left-1/2 -translate-x-1/2 h-[130px] w-[130px] sm:h-[198px] sm:w-[198px]">
+          class="choice-btn choice-disc bottom-0 left-1/2 -translate-x-1/2 h-[108px] w-[108px] sm:h-[146px] sm:w-[146px] md:h-[160px] md:w-[160px]">
           <span class="choice-inner">
-            <img src="/assets/images/icon-rock.svg" alt="" class="h-[44px] w-[44px] sm:h-[66px] sm:w-[66px]" />
+            <img src="/assets/images/icon-rock.svg" alt=""
+              class="h-[36px] w-[36px] sm:h-[48px] sm:w-[48px] md:h-[52px] md:w-[52px]" />
           </span>
         </button>
       </section>
@@ -71,7 +74,7 @@
         <div class="flex flex-col items-center gap-5 md:flex-col-reverse md:gap-12">
           <p class="text-[15px] font-semibold tracking-[0.14em] uppercase md:text-[22px]">YOU PICKED</p>
           <div id="player-slot"
-            class="relative flex h-[134px] w-[134px] items-center justify-center sm:h-[220px] sm:w-[220px] md:h-[292px] md:w-[292px]">
+            class="relative flex h-[134px] w-[134px] items-center justify-center sm:h-[150px] sm:w-[150px] md:h-[292px] md:w-[292px]">
           </div>
         </div>
 
@@ -89,7 +92,7 @@
         <div class="flex flex-col items-center gap-5 md:flex-col-reverse md:gap-12">
           <p class="text-[15px] font-semibold tracking-[0.14em] uppercase md:text-[22px]">THE HOUSE PICKED</p>
           <div id="house-slot"
-            class="relative flex h-[134px] w-[134px] items-center justify-center sm:h-[220px] sm:w-[220px] md:h-[292px] md:w-[292px]">
+            class="relative flex h-[134px] w-[134px] items-center justify-center sm:h-[150px] sm:w-[150px] md:h-[292px] md:w-[292px]">
             <div
               class="h-[110px] w-[110px] rounded-full bg-black/25 sm:h-[180px] sm:w-[180px] md:h-[226px] md:w-[226px]">
             </div>
@@ -109,7 +112,7 @@
 
   <!-- Rules Modal -->
   <dialog id="rules-dialog"
-    class="m-0 h-dvh w-screen max-w-none bg-white p-8 text-navy-dark backdrop:bg-black/55 md:m-auto md:h-auto md:w-[400px] md:rounded-xl md:p-8">
+    class="m-0 h-dvh w-screen max-w-none bg-white p-8 text-navy-dark backdrop:bg-black/55 md:m-auto md:h-fit md:max-h-[90dvh] md:w-[400px] md:rounded-xl md:p-8">
     <div class="flex h-full flex-col items-center justify-between md:block">
       <div class="flex w-full items-center justify-center md:justify-between">
         <h2 class="text-[32px] font-bold leading-none uppercase">RULES</h2>
