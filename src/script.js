@@ -110,7 +110,7 @@ function renderScore() {
 function renderHousePlaceholder() {
   const placeholder = document.createElement('div');
   placeholder.className =
-    'h-[110px] w-[110px] rounded-full bg-black/25 sm:h-[180px] sm:w-[180px] md:h-[226px] md:w-[226px]';
+    'h-[96px] w-[96px] rounded-full bg-black/25 sm:h-[118px] sm:w-[118px] md:h-[175px] md:w-[175px]';
   dom.houseSlot.replaceChildren(placeholder);
 }
 
